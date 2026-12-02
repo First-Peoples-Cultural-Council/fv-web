@@ -122,6 +122,7 @@ function AudioUploadForm({ setSelectedAudio }) {
                 label="Choose audio file"
                 nameId="audioFile"
                 helpText={`Supported file types: ${supportedExtensions}. The file size limit is 1GB.`}
+                accept={supportedExtensions}
                 register={register}
                 errors={formState?.errors}
               />
