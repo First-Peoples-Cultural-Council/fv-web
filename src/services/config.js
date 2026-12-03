@@ -6,7 +6,7 @@ import { getAuthHeaderIfTokenExists } from 'common/utils/authHelpers'
 
 export function apiBase() {
   return ky.create({
-    prefixUrl: GlobalConfiguration.API_URL,
+    baseUrl: GlobalConfiguration.API_URL,
     timeout: 60000,
     headers: getAuthHeaderIfTokenExists(),
   })
@@ -14,7 +14,7 @@ export function apiBase() {
 
 export function audioUploadApi() {
   return ky.create({
-    prefixUrl: GlobalConfiguration.API_URL,
+    baseUrl: GlobalConfiguration.API_URL,
     timeout: 300000,
     headers: getAuthHeaderIfTokenExists(),
   })
