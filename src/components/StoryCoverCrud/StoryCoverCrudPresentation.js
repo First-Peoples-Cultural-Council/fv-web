@@ -54,18 +54,14 @@ function StoryCoverCrudPresentation({ dataToEdit, submitHandler }) {
 
   // pageOrder
 
-  const { control, formState, handleSubmit, register, reset, trigger } =
-    useEditForm({
-      defaultValues,
-      validator,
-      dataToEdit,
-    })
+  const { control, formState, handleSubmit, register, reset } = useEditForm({
+    defaultValues,
+    validator,
+    dataToEdit,
+  })
 
   const stepCallback = () => {
-    trigger()
-    if (formState?.isValid) {
-      handleSubmit(submitHandler)()
-    }
+    handleSubmit(submitHandler)()
   }
 
   return (
