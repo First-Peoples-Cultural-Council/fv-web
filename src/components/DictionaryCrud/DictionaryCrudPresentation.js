@@ -102,9 +102,9 @@ function DictionaryCrudPresentation({
   ]
   const lastStep = steps.length - 1
 
-  const stepHandle = (step) => {
-    trigger()
-    if (formState?.isValid) {
+  const stepHandle = async (step) => {
+    const isValid = await trigger()
+    if (isValid) {
       setActiveStep(String(step))
     }
   }
