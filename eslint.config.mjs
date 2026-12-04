@@ -122,20 +122,11 @@ export default defineConfig([
         version: 'detect',
       },
       'import/resolver': {
-        alias: {
-          map: [
-            ['src', './src'],
-            ['assets', './src/assets'],
-            ['common', './src/common'],
-            ['components', './src/components'],
-            ['context', './src/context'],
-            ['qa', './src/qa'],
-            ['services', './src/services'],
-            ['fonts', './src/assets/fonts'],
-            ['favicons', './src/assets/favicons'],
-            ['images', './src/assets/images'],
-          ],
+        typescript: {
+          alwaysTryTypes: true,
+          project: './jsconfig.json',
         },
+        node: true,
       },
     },
   },

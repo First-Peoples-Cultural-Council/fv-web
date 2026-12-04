@@ -2,7 +2,6 @@ const webpack = require('webpack')
 const HtmlWebpackPlugin = require('html-webpack-plugin')
 const CompressionPlugin = require('compression-webpack-plugin')
 const path = require('path')
-const alias = require('./webpack.alias')
 const Dotenv = require('dotenv-webpack')
 
 module.exports = (env) => {
@@ -16,7 +15,23 @@ module.exports = (env) => {
     },
     entry: './src/index',
     resolve: {
-      alias,
+      alias: {
+        favicons: path.join(__dirname, '..', 'src', 'assets', 'favicons'),
+        images: path.join(__dirname, '..', 'src', 'assets', 'images'),
+        assets: path.resolve(__dirname, '..', 'src', 'assets'),
+        common: path.resolve(__dirname, '..', 'src', 'common'),
+        components: path.resolve(__dirname, '..', 'src', 'components'),
+        context: path.resolve(__dirname, '..', 'src', 'context'),
+        services: path.resolve(__dirname, '..', 'src', 'services'),
+        src: path.resolve(__dirname, '..', 'src'),
+        // Build/Deploy
+        distFonts: path.join(__dirname, '..', 'dist', 'assets', 'fonts'),
+        distScripts: path.join(__dirname, '..', 'dist', 'assets', 'js'),
+        distImages: path.join(__dirname, '..', 'dist', 'assets', 'images'),
+        distFavicons: path.join(__dirname, '..', 'dist', 'assets', 'favicons'),
+        distServer: path.resolve(__dirname, '..', 'dist', 'server.js'),
+        dist: path.resolve(__dirname, '..', 'dist'),
+      },
       extensions: ['.jsx', '.js', '.json'],
     },
     // https://webpack.js.org/configuration/performance/
@@ -25,7 +40,7 @@ module.exports = (env) => {
     },
     output: {
       filename: '[name].[contenthash].js',
-      path: alias.dist,
+      path: path.resolve(__dirname, '..', 'dist'),
       clean: true,
     },
     module: {
