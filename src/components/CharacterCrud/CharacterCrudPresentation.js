@@ -97,7 +97,7 @@ function CharacterCrudPresentation({ backHandler, dataToEdit, submitHandler }) {
               label="Notes"
               nameId="note"
               register={register}
-              formState={formState?.errors}
+              formState={formState}
             />
           </div>
           <div className="col-span-12 flex justify-end mt-6 px-6">

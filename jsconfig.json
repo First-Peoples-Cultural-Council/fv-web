@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "paths": {
+      "favicons/*": ["./src/assets/favicons/*"],
+      "images/*": ["./src/assets/images/*"],
+      "assets/*": ["./src/assets/*"],
+      "common/*": ["./src/common/*"],
+      "components/*": ["./src/components/*"],
+      "context/*": ["./src/context/*"],
+      "services/*": ["./src/services/*"],
+      "src/*": ["./src/*"]
+    }
+  },
+  "include": ["./src/**/*"],
+  "exclude": ["./node_modules", "dist"]
+}
