@@ -37,7 +37,7 @@ function WidgetFormDefault({ cancelHandler, dataToEdit, submitHandler, type }) {
     handleSubmit,
     reset,
     resetField,
-    errors,
+    formState,
     isCreateMode,
   } = useEditForm({
     defaultValues,
@@ -50,7 +50,7 @@ function WidgetFormDefault({ cancelHandler, dataToEdit, submitHandler, type }) {
       <WidgetFormBase
         cancelHandler={cancelHandler}
         control={control}
-        errors={errors}
+        formState={formState}
         register={register}
         reset={reset}
         resetField={resetField}
