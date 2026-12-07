@@ -72,7 +72,7 @@ function AudioUploadForm({ setSelectedAudio }) {
     onError: (error) => {
       setIsUploading(false)
       setUploadError(
-        error?.response?.data?.message ||
+        error?.data?.message ||
           `Audio upload failed. Your input was '${attemptedFileType}' type. Supported file types are: ${supportedExtensions}.`,
       )
       setTimeout(() => {

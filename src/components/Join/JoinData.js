@@ -29,7 +29,7 @@ function JoinData({ site }) {
 
   const { mutate, isError, isSuccess, error } = useJoinRequestCreate({
     onError: async (_error) => {
-      const response = await _error?.response?.json()
+      const response = await _error?.data
       const readableMessage = convertJsonToReadableString(response)
 
       let title = 'Request Failed'
