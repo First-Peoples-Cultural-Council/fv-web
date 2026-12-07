@@ -33,7 +33,7 @@ export default function useMutationWithNotification({
       }
     },
     onError: async (error) => {
-      const response = await error?.response?.json()
+      const response = await error?.data
       const readableMessage = convertJsonToReadableString(response)
 
       setNotification({
