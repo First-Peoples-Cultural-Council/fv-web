@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from 'react-router'
 
@@ -17,6 +18,7 @@ export default function useMutationWithNotification({
   const queryClient = useQueryClient()
   const { setNotification } = useNotification()
   const navigate = useNavigate()
+  const isSubmittingRef = useRef(false)
 
   const mutation = useMutation({
     mutationFn,
@@ -43,12 +45,22 @@ export default function useMutationWithNotification({
         }Please try again. If the error persists please contact FirstVoices Support.`,
       })
     },
-    onSettled: () => {
+    onSettled: (data, error) => {
+      const willRedirect = !!(onSuccessCallback || redirectTo)
+      if (error || !willRedirect) {
+        isSubmittingRef.current = false
+      }
       if (queryKeyToInvalidate) {
         queryClient.invalidateQueries({ queryKey: queryKeyToInvalidate })
       }
     },
   })
 
-  return mutation
+  const mutate = (variables, options) => {
+    if (isSubmittingRef.current) return
+    isSubmittingRef.current = true
+    mutation.mutate(variables, options)
+  }
+
+  return { ...mutation, mutate }
 }
