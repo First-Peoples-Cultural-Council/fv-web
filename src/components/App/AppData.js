@@ -11,7 +11,8 @@ function AppData() {
   const auth = useAuth()
   const { logout } = useLoginLogout()
 
-  const mySitesQueryResponse = useMySites()
+  // wait for sign in to finish so the token is sent with the request to get the user's sites
+  const mySitesQueryResponse = useMySites({ enabled: !auth?.isLoading })
 
   useEffect(() => {
     if (!mySitesQueryResponse?.isPending && !auth?.error) {
