@@ -1,10 +1,6 @@
 import React, { Suspense, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
-import {
-  QueryClient,
-  QueryClientProvider,
-  useQueryClient,
-} from '@tanstack/react-query'
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import {
   Routes,
   Route,
@@ -29,7 +25,7 @@ import ScrollToTopOnMount from 'common/ScrollToTopOnMount'
 import GlobalConfiguration from 'src/GlobalConfiguration'
 import { SiteProvider } from 'context/SiteContext'
 import { UserProvider } from 'context/UserContext'
-import { MY_SITES, ORIGINAL_DESTINATION } from 'common/constants'
+import { ORIGINAL_DESTINATION } from 'common/constants'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -59,12 +55,8 @@ const oidcConfig = {
 // force a full page reload.
 function AuthProviderWithRedirect({ children }) {
   const navigate = useNavigate()
-  const reactQueryClient = useQueryClient()
 
   function onSigninCallback() {
-    // my-sites was fetched anonymously before sign-in resolved; refetch now that we're authenticated
-    reactQueryClient.invalidateQueries({ queryKey: [MY_SITES] })
-
     // redirect to original location
     const url = window.sessionStorage.getItem(ORIGINAL_DESTINATION)
     if (url) {
