@@ -2,8 +2,8 @@ import React from 'react'
 import { Link } from 'react-router'
 
 // FPCC
-import landingAboutImage from 'assets/images/landing-about.png'
-import landingAboutBackground from 'assets/images/landing-about-bg.png'
+import landingAboutImage from 'assets/images/landing-about.webp'
+import landingAboutBackground from 'assets/images/landing-about-bg.webp'
 
 function LandingAbout() {
   return (
