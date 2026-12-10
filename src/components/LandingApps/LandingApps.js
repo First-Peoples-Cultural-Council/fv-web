@@ -2,7 +2,7 @@ import React from 'react'
 import { Link } from 'react-router'
 
 // FPCC
-import landingAppsImage from 'assets/images/landing-apps.png'
+import landingAppsImage from 'assets/images/landing-apps.webp'
 
 function LandingApps() {
   return (
