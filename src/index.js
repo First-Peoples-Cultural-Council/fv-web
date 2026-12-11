@@ -87,7 +87,7 @@ Sentry.init({
   release: GlobalConfiguration.SENTRY_RELEASE,
   integrations: [
     Sentry.browserTracingIntegration(),
-    Sentry.reactRouterV7BrowserTracingIntegration({
+    Sentry.reactRouterBrowserTracingIntegration({
       useEffect,
       useLocation,
       useNavigationType,
@@ -96,15 +96,31 @@ Sentry.init({
     }),
   ],
   // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
-  tracesSampleRate: parseFloat(GlobalConfiguration.SENTRY_TRACES_SAMPLE_RATE),
+  tracesSampleRate: Number.parseFloat(
+    GlobalConfiguration.SENTRY_TRACES_SAMPLE_RATE,
+  ),
   // Capture Replay for 10% of all sessions
   replaysSessionSampleRate: 0.1,
-  replaysOnErrorSampleRate: parseFloat(
+  replaysOnErrorSampleRate: Number.parseFloat(
     GlobalConfiguration.SENTRY_ERROR_SAMPLE_RATE,
   ),
+  // Keeping version 10 data collection defaults
+  dataCollection: {
+    userInfo: false,
+    cookies: false,
+    httpHeaders: {
+      request: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
+      response: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
+    },
+    httpBodies: [],
+    urlQueryParams: { deny: ['forwarded', '-ip', 'remote-', 'via', '-user'] },
+    genAI: { inputs: false, outputs: false },
+    databaseQueryData: false,
+    graphQL: { document: false, variables: false },
+  },
 })
 
-const SentryRoutes = Sentry.withSentryReactRouterV7Routing(Routes)
+const SentryRoutes = Sentry.wrapReactRouterRouting(Routes)
 
 // Dynamic font injection
 const fontUrl = GlobalConfiguration.FONT_FAMILY_URL
