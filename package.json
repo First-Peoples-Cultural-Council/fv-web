@@ -72,7 +72,7 @@
     "@babel/plugin-transform-runtime": "^7.29.18",
     "@babel/preset-env": "^7.29.17",
     "@babel/preset-react": "^7.29.17",
-    "@babel/runtime": "^7.29.19",
+    "@babel/runtime": "^8.1.5",
     "@babel/runtime-corejs3": "^7.29.19",
     "@bcgov/bc-sans": "^2.1.2",
     "@dnd-kit/core": "^6.3.1",
