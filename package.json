@@ -59,7 +59,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
     "husky": "^9.1.7",
-    "lint-staged": "^16.4.0",
+    "lint-staged": "^17.7.0",
     "mochawesome": "^8.1.1",
     "prettier": "^3.10.2",
     "webpack-cli": "^7.3.3",
