@@ -74,9 +74,9 @@
     "husky": "^9.1.7",
     "lint-staged": "^16.4.0",
     "mochawesome": "^8.1.1",
-    "prettier": "^3.10.2",
+    "prettier": "^3.10.3",
     "webpack-cli": "^7.3.3",
-    "webpack-dev-server": "^6.2.1"
+    "webpack-dev-server": "^6.3.0"
   },
   "dependencies": {
     "@bcgov/bc-sans": "^2.1.2",
@@ -85,7 +85,7 @@
     "@dnd-kit/sortable": "^10.0.0",
     "@headlessui/react": "^2.2.10",
     "@hookform/error-message": "^2.0.1",
-    "@hookform/resolvers": "^7.0.13",
+    "@hookform/resolvers": "^7.0.18",
     "@sentry/react": "^11.27.0",
     "@tailwindcss/forms": "^0.5.11",
     "@tailwindcss/postcss": "^4.3.5",
