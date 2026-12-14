@@ -42,12 +42,8 @@ export default defineConfig([
       globals: { ...globals.browser, ...globals.node },
       parser: parserBabel,
       parserOptions: {
-        ecmaFeatures: {
-          jsx: true,
-        },
         requireConfigFile: false,
         babelOptions: {
-          babelrc: false,
           configFile: false,
           presets: ['@babel/preset-react'],
         },
