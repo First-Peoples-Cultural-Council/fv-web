@@ -10,6 +10,7 @@ import {
   galleryForApi,
 } from 'common/dataAdaptors'
 import useMutationWithNotification from 'common/dataHooks/useMutationWithNotification'
+import useInfiniteScroll from 'common/dataHooks/useInfiniteScroll'
 
 export function useGallery({ id, edit = false }) {
   const { sitename } = useParams()
@@ -29,14 +30,14 @@ export function useGallery({ id, edit = false }) {
 export function useGalleries() {
   const { sitename } = useParams()
 
-  const queryResponse = useQuery({
+  const infiniteQueryResponse = useInfiniteScroll({
     queryKey: [GALLERIES, sitename],
     queryFn: ({ pageParam = 1 }) =>
       api.galleries.getAll({ sitename, pageParam }),
     enabled: !!sitename,
   })
 
-  return queryResponse
+  return infiniteQueryResponse
 }
 
 export function useGalleryCreate() {
