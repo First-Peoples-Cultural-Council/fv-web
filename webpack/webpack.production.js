@@ -1,5 +1,6 @@
 const { merge } = require('webpack-merge')
 const common = require('./webpack.common.js')
+const corejsPackage = require('core-js/package.json')
 
 module.exports = (env) => {
   return merge(common(env), {
@@ -16,24 +17,13 @@ module.exports = (env) => {
           use: {
             loader: 'babel-loader',
             options: {
-              presets: [
-                '@babel/preset-react',
+              presets: ['@babel/preset-react', '@babel/preset-env'],
+              plugins: [
                 [
-                  '@babel/preset-env',
+                  'babel-plugin-polyfill-corejs3',
                   {
-                    modules: false,
-                    useBuiltIns: 'usage',
-                    corejs: '3.51',
-                    forceAllTransforms: true,
-                    targets: {
-                      browsers: [
-                        'Chrome >= 45',
-                        'Safari >= 10',
-                        'iOS >= 10',
-                        'Firefox >= 22',
-                        'Edge >= 12',
-                      ],
-                    },
+                    method: 'usage-global',
+                    version: corejsPackage.version,
                   },
                 ],
               ],
