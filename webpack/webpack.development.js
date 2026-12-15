@@ -1,6 +1,5 @@
 const { merge } = require('webpack-merge')
 const common = require('./webpack.common')
-const corejsPackage = require('core-js/package.json')
 
 /**
  * For testing with external devices (or Dev Tools connected to a physical device):
@@ -24,38 +23,6 @@ module.exports = (env) => {
       port: 3000,
       historyApiFallback: true,
       host: '0.0.0.0',
-    },
-    module: {
-      rules: [
-        {
-          test: /\.js?$/,
-          exclude: /node_modules/,
-          use: {
-            loader: 'babel-loader',
-            options: {
-              presets: [
-                [
-                  '@babel/preset-react',
-                  {
-                    runtime: 'automatic',
-                    development: true,
-                  },
-                ],
-                '@babel/preset-env',
-              ],
-              plugins: [
-                [
-                  'babel-plugin-polyfill-corejs3',
-                  {
-                    method: 'usage-global',
-                    version: corejsPackage.version,
-                  },
-                ],
-              ],
-            },
-          },
-        },
-      ],
     },
     output: {
       publicPath: 'https://localhost:3000/',
