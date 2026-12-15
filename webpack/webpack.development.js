@@ -27,5 +27,33 @@ module.exports = (env) => {
     output: {
       publicPath: 'https://localhost:3000/',
     },
+    module: {
+      rules: [
+        {
+          test: /\.js?$/,
+          exclude: /node_modules/,
+          use: {
+            loader: 'babel-loader',
+            options: {
+              envName: 'development',
+              presets: [
+                [
+                  '@babel/preset-react',
+                  { runtime: 'automatic', development: true },
+                ],
+                ['@babel/preset-env', { bugfixes: true }],
+              ],
+              plugins: [
+                ['@babel/plugin-transform-runtime'],
+                [
+                  'babel-plugin-polyfill-corejs3',
+                  { method: 'usage-global', version: '3.51' },
+                ],
+              ],
+            },
+          },
+        },
+      ],
+    },
   })
 }

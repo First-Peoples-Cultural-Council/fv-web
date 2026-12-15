@@ -57,8 +57,17 @@ module.exports = (env) => {
           use: {
             loader: 'babel-loader',
             options: {
-              presets: ['@babel/preset-react', '@babel/preset-env'],
-              plugins: [['@babel/plugin-transform-runtime', { corejs: 3 }]],
+              presets: [
+                ['@babel/preset-react', { runtime: 'automatic' }],
+                ['@babel/preset-env', { bugfixes: true }],
+              ],
+              plugins: [
+                ['@babel/plugin-transform-runtime'],
+                [
+                  'babel-plugin-polyfill-corejs3',
+                  { method: 'usage-global', version: '3.51' },
+                ],
+              ],
             },
           },
         },

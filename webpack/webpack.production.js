@@ -16,25 +16,16 @@ module.exports = (env) => {
           use: {
             loader: 'babel-loader',
             options: {
+              envName: 'production',
               presets: [
-                '@babel/preset-react',
+                ['@babel/preset-react', { runtime: 'automatic' }],
+                ['@babel/preset-env', { bugfixes: true }],
+              ],
+              plugins: [
+                ['@babel/plugin-transform-runtime'],
                 [
-                  '@babel/preset-env',
-                  {
-                    modules: false,
-                    useBuiltIns: 'usage',
-                    corejs: '3.51',
-                    forceAllTransforms: true,
-                    targets: {
-                      browsers: [
-                        'Chrome >= 45',
-                        'Safari >= 10',
-                        'iOS >= 10',
-                        'Firefox >= 22',
-                        'Edge >= 12',
-                      ],
-                    },
-                  },
+                  'babel-plugin-polyfill-corejs3',
+                  { method: 'usage-global', version: '3.51' },
                 ],
               ],
             },
