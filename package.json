@@ -22,6 +22,10 @@
     "node": "^22.18.0",
     "npm": "^10.9.3"
   },
+  "browserslist": [
+    "defaults and fully supports es6-module",
+    "maintained node versions"
+  ],
   "scripts": {
     "start": "webpack serve --config webpack/webpack.development.js",
     "startDev": "webpack serve --env API_URL=https://api.dev.firstvoices.com/api/1.0/ --config webpack/webpack.development.js",
@@ -54,6 +58,7 @@
     "@tailwindcss/postcss": "^4.3.5",
     "@tanstack/eslint-plugin-query": "^5.108.7",
     "babel-loader": "^10.1.1",
+    "babel-plugin-polyfill-corejs3": "^1.0.0",
     "compression-webpack-plugin": "^12.0.0",
     "css-loader": "^7.1.5",
     "cypress": "^15.21.2",
