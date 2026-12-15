@@ -3,7 +3,6 @@ const HtmlWebpackPlugin = require('html-webpack-plugin')
 const CompressionPlugin = require('compression-webpack-plugin')
 const path = require('path')
 const Dotenv = require('dotenv-webpack')
-const corejsPackage = require('core-js/package.json')
 
 module.exports = (env) => {
   return {
@@ -48,7 +47,6 @@ module.exports = (env) => {
     output: {
       filename: '[name].[contenthash].js',
       path: path.resolve(__dirname, '..', 'dist'),
-      module: true,
       clean: true,
     },
     module: {
@@ -60,16 +58,7 @@ module.exports = (env) => {
             loader: 'babel-loader',
             options: {
               presets: ['@babel/preset-react', '@babel/preset-env'],
-              plugins: [
-                '@babel/transform-runtime',
-                [
-                  'babel-plugin-polyfill-corejs3',
-                  {
-                    method: 'usage-pure',
-                    version: corejsPackage.version,
-                  },
-                ],
-              ],
+              plugins: [['@babel/plugin-transform-runtime', { corejs: 3 }]],
             },
           },
         },

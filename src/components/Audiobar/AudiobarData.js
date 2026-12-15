@@ -15,7 +15,21 @@ function AudiobarData() {
   const [dataToUse, setDataToUse] = useState()
   const [isPlaying, setIsPlaying] = useState(false)
   const [sound, setSound] = useState({ id: '', howl: null })
-  const [rate, setRate] = useState(1)
+
+  useEffect(() => {
+    if (currentAudio) {
+      sound?.howl?.stop()
+      setIsOpen(true)
+      generateSound(currentAudio)
+      const formattedData = audioDataAdaptor(currentAudio)
+      setDataToUse(formattedData)
+    }
+
+    return function cleanup() {
+      sound?.howl?.stop()
+      setCurrentAudio()
+    }
+  }, [currentAudio, generateSound, setCurrentAudio, sound])
 
   const generateSound = useCallback(
     (object) => {
@@ -107,6 +121,9 @@ function AudiobarData() {
     setIsPlaying(false)
   }
 
+  // Rate
+  const [rate, setRate] = useState(1)
+
   const onRateChange = () => {
     let newRate
     if (rate >= 1.5) {
@@ -117,21 +134,6 @@ function AudiobarData() {
     setRate(newRate)
     sound?.howl?.rate(newRate)
   }
-
-  useEffect(() => {
-    if (currentAudio) {
-      sound?.howl?.stop()
-      setIsOpen(true)
-      generateSound(currentAudio)
-      const formattedData = audioDataAdaptor(currentAudio)
-      setDataToUse(formattedData)
-    }
-
-    return function cleanup() {
-      sound?.howl?.stop()
-      setCurrentAudio()
-    }
-  }, [currentAudio, generateSound, setCurrentAudio, sound])
 
   return {
     data: dataToUse,

@@ -101,9 +101,9 @@ function DashboardMembershipPresentation() {
                     {role.name}
                   </h3>
                 </div>
-                <div className="mt-4 text-sm/6 text-charcoal-600">
+                <p className="mt-4 text-sm/6 text-charcoal-600">
                   {role.description}
-                </div>
+                </p>
               </div>
 
               <div className="mt-6 text-sm font-bold text-blumine-700">
