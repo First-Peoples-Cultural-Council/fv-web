@@ -5,6 +5,7 @@ import { Link } from 'react-router'
 // FPCC
 import DashboardLanding from 'components/DashboardLanding'
 import DashboardTable from 'components/DashboardTable'
+import PaginationControls from 'components/PaginationControls'
 import getIcon from 'common/utils/getIcon'
 
 function DashboardPagesPresentation({
@@ -12,6 +13,8 @@ function DashboardPagesPresentation({
   headerContent,
   tileContent,
   site,
+  page,
+  setPage,
 }) {
   return (
     <div data-testid="DashboardPagesPresentation" className="space-y-5">
@@ -45,15 +48,19 @@ function DashboardPagesPresentation({
               </th>
             </tr>
           }
-          tableBody={queryResponse?.data?.results?.map((page) => (
-            <tr key={page.id}>
-              <td className="px-6 py-3 whitespace-normal">{page.title}</td>
-              <td className="px-6 py-3 whitespace-normal">{page.subtitle}</td>
-              <td className="px-6 py-3 whitespace-nowrap">{page.url}</td>
+          tableBody={queryResponse?.data?.results?.map((customPage) => (
+            <tr key={customPage.id}>
+              <td className="px-6 py-3 whitespace-normal">
+                {customPage.title}
+              </td>
+              <td className="px-6 py-3 whitespace-normal">
+                {customPage.subtitle}
+              </td>
+              <td className="px-6 py-3 whitespace-nowrap">{customPage.url}</td>
               <td className="px-6 py-3 whitespace-nowrap text-center">
                 <Link
-                  data-testid={`${page.title}-edit-btn`}
-                  to={`/${site?.sitename}/dashboard/edit/page?slug=${page?.url}`}
+                  data-testid={`${customPage.title}-edit-btn`}
+                  to={`/${site?.sitename}/dashboard/edit/page?slug=${customPage?.url}`}
                   className="btn-tertiary btn-md-icon"
                 >
                   {getIcon('Pencil')}
@@ -61,7 +68,7 @@ function DashboardPagesPresentation({
               </td>
               <td className="px-6 py-3 whitespace-nowrap text-center">
                 <Link
-                  to={page.href}
+                  to={customPage.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-tertiary btn-md-icon"
@@ -72,18 +79,27 @@ function DashboardPagesPresentation({
             </tr>
           ))}
         />
+        <PaginationControls
+          hasNextPage={!!queryResponse?.data?.next}
+          isPlaceholderData={queryResponse?.isPlaceholderData}
+          numberOfPages={queryResponse?.data?.pages}
+          page={page}
+          setPage={setPage}
+        />
       </DashboardLanding.Presentation>
     </div>
   )
 }
 // PROPTYPES
-const { array, object, string } = PropTypes
+const { array, func, number, object, string } = PropTypes
 DashboardPagesPresentation.propTypes = {
   queryResponse: object,
   headerContent: object,
   site: object,
   sitename: string,
   tileContent: array,
+  page: number,
+  setPage: func,
 }
 
 export default DashboardPagesPresentation

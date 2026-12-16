@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useParams } from 'react-router'
 
 // FPCC
@@ -10,7 +11,8 @@ function DashboardPagesData() {
   const { sitename } = useParams()
 
   // Data fetch
-  const queryResponse = usePages()
+  const [page, setPage] = useState(1)
+  const queryResponse = usePages({ page })
 
   const tileContent = [
     {
@@ -44,6 +46,8 @@ function DashboardPagesData() {
     headerContent,
     site,
     tileContent,
+    page,
+    setPage,
   }
 }
 
