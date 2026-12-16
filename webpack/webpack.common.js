@@ -48,6 +48,7 @@ module.exports = (env) => {
       filename: '[name].[contenthash].js',
       path: path.resolve(__dirname, '..', 'dist'),
       clean: true,
+      scriptType: 'text/javascript',
     },
     module: {
       rules: [
@@ -95,9 +96,8 @@ module.exports = (env) => {
       }),
       new HtmlWebpackPlugin({
         template: './public/index.html',
-        minify: {
-          collapseWhitespace: true,
-        },
+        minify: 'auto',
+        scriptLoading: 'module',
       }),
     ],
   }
