@@ -10,7 +10,7 @@ const common = require('./webpack.common')
 module.exports = (env) => {
   return merge(common(env), {
     mode: 'development',
-    devtool: 'inline-source-map',
+    devtool: 'eval-cheap-module-source-map',
     target: 'web',
     devServer: {
       client: {
@@ -39,7 +39,11 @@ module.exports = (env) => {
               presets: [
                 [
                   '@babel/preset-react',
-                  { runtime: 'automatic', development: true },
+                  {
+                    runtime: 'automatic',
+                    development: true,
+                    developmentSourceSelf: true,
+                  },
                 ],
                 ['@babel/preset-env', { bugfixes: true }],
               ],
