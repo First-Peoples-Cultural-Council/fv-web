@@ -23,8 +23,7 @@
     "npm": "^10.9.3"
   },
   "browserslist": [
-    "defaults and fully supports es6-module",
-    "maintained node versions"
+    "defaults and fully supports es6-module"
   ],
   "scripts": {
     "start": "webpack serve --config webpack/webpack.development.js",
