@@ -44,6 +44,9 @@ module.exports = (env) => {
     performance: {
       hints: 'warning',
     },
+    optimization: {
+      runtimeChunk: true,
+    },
     output: {
       filename: '[name].[contenthash].js',
       path: path.resolve(__dirname, '..', 'dist'),
