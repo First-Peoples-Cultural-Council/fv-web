@@ -63,7 +63,7 @@ module.exports = (env) => {
             options: {
               presets: [
                 ['@babel/preset-react', { runtime: 'automatic' }],
-                ['@babel/preset-env', { bugfixes: true }],
+                ['@babel/preset-env'],
               ],
               plugins: [
                 ['@babel/plugin-transform-runtime'],

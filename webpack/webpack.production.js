@@ -19,7 +19,7 @@ module.exports = (env) => {
               envName: 'production',
               presets: [
                 ['@babel/preset-react', { runtime: 'automatic' }],
-                ['@babel/preset-env', { bugfixes: true }],
+                ['@babel/preset-env'],
               ],
               plugins: [
                 ['@babel/plugin-transform-runtime'],

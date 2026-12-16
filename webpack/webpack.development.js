@@ -45,7 +45,7 @@ module.exports = (env) => {
                     developmentSourceSelf: true,
                   },
                 ],
-                ['@babel/preset-env', { bugfixes: true }],
+                ['@babel/preset-env'],
               ],
               plugins: [
                 ['@babel/plugin-transform-runtime'],
