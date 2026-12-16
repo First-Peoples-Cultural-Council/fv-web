@@ -44,10 +44,14 @@ module.exports = (env) => {
     performance: {
       hints: 'warning',
     },
+    optimization: {
+      runtimeChunk: true,
+    },
     output: {
       filename: '[name].[contenthash].js',
       path: path.resolve(__dirname, '..', 'dist'),
       clean: true,
+      scriptType: 'text/javascript',
     },
     module: {
       rules: [
@@ -57,8 +61,17 @@ module.exports = (env) => {
           use: {
             loader: 'babel-loader',
             options: {
-              presets: ['@babel/preset-react', '@babel/preset-env'],
-              plugins: [['@babel/plugin-transform-runtime', { corejs: 3 }]],
+              presets: [
+                ['@babel/preset-react', { runtime: 'automatic' }],
+                ['@babel/preset-env'],
+              ],
+              plugins: [
+                ['@babel/plugin-transform-runtime'],
+                [
+                  'babel-plugin-polyfill-corejs3',
+                  { method: 'usage-global', version: '3.51' },
+                ],
+              ],
             },
           },
         },
@@ -86,9 +99,8 @@ module.exports = (env) => {
       }),
       new HtmlWebpackPlugin({
         template: './public/index.html',
-        minify: {
-          collapseWhitespace: true,
-        },
+        minify: 'auto',
+        scriptLoading: 'module',
       }),
     ],
   }

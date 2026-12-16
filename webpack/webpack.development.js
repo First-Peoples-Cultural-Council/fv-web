@@ -10,7 +10,7 @@ const common = require('./webpack.common')
 module.exports = (env) => {
   return merge(common(env), {
     mode: 'development',
-    devtool: 'inline-source-map',
+    devtool: 'eval-cheap-module-source-map',
     target: 'web',
     devServer: {
       client: {
@@ -26,6 +26,38 @@ module.exports = (env) => {
     },
     output: {
       publicPath: 'https://localhost:3000/',
+    },
+    module: {
+      rules: [
+        {
+          test: /\.js?$/,
+          exclude: /node_modules/,
+          use: {
+            loader: 'babel-loader',
+            options: {
+              envName: 'development',
+              presets: [
+                [
+                  '@babel/preset-react',
+                  {
+                    runtime: 'automatic',
+                    development: true,
+                    developmentSourceSelf: true,
+                  },
+                ],
+                ['@babel/preset-env'],
+              ],
+              plugins: [
+                ['@babel/plugin-transform-runtime'],
+                [
+                  'babel-plugin-polyfill-corejs3',
+                  { method: 'usage-global', version: '3.51' },
+                ],
+              ],
+            },
+          },
+        },
+      ],
     },
   })
 }
