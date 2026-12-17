@@ -13,6 +13,7 @@ import FieldButton from 'components/Form/FieldButton'
 import FieldLabel from 'components/Form/FieldLabel'
 import GalleryThumbnail from 'components/GalleryThumbnail'
 import LoadOrError from 'components/LoadOrError'
+import InfiniteLoadBtn from 'components/InfiniteLoadBtn'
 
 function GalleryField({ label, nameId, helpText, control, errors }) {
   return (
@@ -44,7 +45,9 @@ function AddGalleryButton({ value, onChange }) {
     setModalOpen(false)
   }
 
-  const gallery = queryResponse?.data?.results?.find((obj) => obj?.id === value)
+  const gallery = queryResponse?.data?.pages
+    ?.flatMap((page) => page?.results)
+    ?.find((obj) => obj?.id === value)
 
   return (
     <LoadOrError queryResponse={queryResponse} height="h-48">
@@ -71,21 +74,26 @@ function AddGalleryButton({ value, onChange }) {
               <h2 className="text-2xl leading-6 font-bold text-center text-blumine-800 pb-6">
                 Choose a gallery
               </h2>
-              {queryResponse?.data?.results?.length > 0 ? (
+              {queryResponse?.data?.hasResults ? (
                 <div className="h-[80vh] mx-auto space-x-4 space-y-4 overflow-y-scroll size-full p-4">
-                  {queryResponse?.data?.results?.map((gallery) => (
-                    <button
-                      key={gallery?.id}
-                      data-testid={`${gallery?.id}-choose`}
-                      type="button"
-                      onClick={() => chooseGalleryHandler(gallery?.id)}
-                    >
-                      <span className="sr-only">
-                        {gallery?.titleTranslation}
-                      </span>
-                      <GalleryThumbnail.Presentation data={gallery} />
-                    </button>
+                  {queryResponse?.data?.pages?.map((page) => (
+                    <Fragment key={page?.pageNumber}>
+                      {page?.results?.map((gallery) => (
+                        <button
+                          key={gallery?.id}
+                          data-testid={`${gallery?.id}-choose`}
+                          type="button"
+                          onClick={() => chooseGalleryHandler(gallery?.id)}
+                        >
+                          <span className="sr-only">
+                            {gallery?.titleTranslation}
+                          </span>
+                          <GalleryThumbnail.Presentation data={gallery} />
+                        </button>
+                      ))}
+                    </Fragment>
                   ))}
+                  <InfiniteLoadBtn infiniteQueryResponse={queryResponse} />
                 </div>
               ) : (
                 <div className="text-xl text-center text-charcoal-900 mb-6">
