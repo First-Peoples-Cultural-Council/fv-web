@@ -7,7 +7,7 @@ import { Link, useParams } from 'react-router'
 import Modal from 'components/Modal'
 import { isUUID } from 'common/utils/stringHelpers'
 import ValidationError from 'components/Form/ValidationError'
-import { useGalleries } from 'common/dataHooks/useGalleries'
+import { useGallery, useGalleries } from 'common/dataHooks/useGalleries'
 import XButton from 'components/Form/XButton'
 import FieldButton from 'components/Form/FieldButton'
 import FieldLabel from 'components/Form/FieldLabel'
@@ -44,10 +44,7 @@ function AddGalleryButton({ value, onChange }) {
     }
     setModalOpen(false)
   }
-
-  const gallery = queryResponse?.data?.pages
-    ?.flatMap((page) => page?.results)
-    ?.find((obj) => obj?.id === value)
+  const { data: gallery } = useGallery({ id: value })
 
   return (
     <LoadOrError queryResponse={queryResponse} height="h-48">
