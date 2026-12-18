@@ -4,8 +4,7 @@ import { Link } from 'react-router'
 
 // FPCC
 import DashboardLanding from 'components/DashboardLanding'
-import DashboardTable from 'components/DashboardTable'
-import PaginationControls from 'components/PaginationControls'
+import DashboardTablePaginated from 'components/DashboardTablePaginated'
 import getIcon from 'common/utils/getIcon'
 
 function DashboardPagesPresentation({
@@ -23,68 +22,70 @@ function DashboardPagesPresentation({
         headerContent={headerContent}
         site={site}
       >
-        <DashboardTable.Presentation
+        <DashboardTablePaginated
           queryResponse={queryResponse}
-          title="Custom Pages"
-          tableHead={
-            <tr>
-              <th scope="col" className="px-6 py-3 text-left">
-                Title
-              </th>
-              <th scope="col" className="px-6 py-3 text-left">
-                Subtitle
-              </th>
-              <th scope="col" className="px-6 py-3 text-left">
-                URL
-              </th>
-              <th scope="col" className="px-6 py-3 text-center">
-                Edit
-              </th>
-              <th
-                scope="col"
-                className="px-6 py-3 whitespace-nowrap text-center"
-              >
-                Go to
-              </th>
-            </tr>
-          }
-          tableBody={queryResponse?.data?.results?.map((customPage) => (
-            <tr key={customPage.id}>
-              <td className="px-6 py-3 whitespace-normal">
-                {customPage.title}
-              </td>
-              <td className="px-6 py-3 whitespace-normal">
-                {customPage.subtitle}
-              </td>
-              <td className="px-6 py-3 whitespace-nowrap">{customPage.url}</td>
-              <td className="px-6 py-3 whitespace-nowrap text-center">
-                <Link
-                  data-testid={`${customPage.title}-edit-btn`}
-                  to={`/${site?.sitename}/dashboard/edit/page?slug=${customPage?.url}`}
-                  className="btn-tertiary btn-md-icon"
-                >
-                  {getIcon('Pencil')}
-                </Link>
-              </td>
-              <td className="px-6 py-3 whitespace-nowrap text-center">
-                <Link
-                  to={customPage.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn-tertiary btn-md-icon"
-                >
-                  {getIcon('Link')}
-                </Link>
-              </td>
-            </tr>
-          ))}
-        />
-        <PaginationControls
-          hasNextPage={!!queryResponse?.data?.next}
-          isPlaceholderData={queryResponse?.isPlaceholderData}
-          numberOfPages={queryResponse?.data?.pages}
           page={page}
           setPage={setPage}
+          tableHead={
+            <thead className="text-charcoal-500 bg-charcoal-50">
+              <tr>
+                <th scope="col" className="px-6 py-3 text-left">
+                  Title
+                </th>
+                <th scope="col" className="px-6 py-3 text-left">
+                  Subtitle
+                </th>
+                <th scope="col" className="px-6 py-3 text-left">
+                  URL
+                </th>
+                <th scope="col" className="px-6 py-3 text-center">
+                  Edit
+                </th>
+                <th
+                  scope="col"
+                  className="px-6 py-3 whitespace-nowrap text-center"
+                >
+                  Go to
+                </th>
+              </tr>
+            </thead>
+          }
+          tableBody={
+            <tbody className="bg-white divide-y divide-charcoal-100 text-sm text-charcoal-900">
+              {queryResponse?.data?.results?.map((customPage) => (
+                <tr key={customPage.id}>
+                  <td className="px-6 py-3 whitespace-normal">
+                    {customPage.title}
+                  </td>
+                  <td className="px-6 py-3 whitespace-normal">
+                    {customPage.subtitle}
+                  </td>
+                  <td className="px-6 py-3 whitespace-nowrap">
+                    {customPage.url}
+                  </td>
+                  <td className="px-6 py-3 whitespace-nowrap text-center">
+                    <Link
+                      data-testid={`${customPage.title}-edit-btn`}
+                      to={`/${site?.sitename}/dashboard/edit/page?slug=${customPage?.url}`}
+                      className="btn-tertiary btn-md-icon"
+                    >
+                      {getIcon('Pencil')}
+                    </Link>
+                  </td>
+                  <td className="px-6 py-3 whitespace-nowrap text-center">
+                    <Link
+                      to={customPage.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-tertiary btn-md-icon"
+                    >
+                      {getIcon('Link')}
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          }
         />
       </DashboardLanding.Presentation>
     </div>
