@@ -1,4 +1,4 @@
-import { useQuery } from '@tanstack/react-query'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useParams } from 'react-router'
 
 // FPCC
@@ -33,12 +33,12 @@ export function usePage({ pageSlug }) {
   return queryResponse
 }
 
-export function usePages() {
+export function usePages({ page }) {
   const { sitename } = useParams()
 
   const queryResponse = useQuery({
-    queryKey: [PAGES, sitename],
-    queryFn: ({ pageParam = 1 }) => api.pages.getAll({ sitename, pageParam }),
+    queryKey: [PAGES, sitename, page],
+    queryFn: () => api.pages.getAll({ sitename, pageParam: page }),
     select: (data) => ({
       ...data,
       results: data?.results?.map((page) => ({
@@ -52,6 +52,7 @@ export function usePages() {
         }),
       })),
     }),
+    placeholderData: keepPreviousData,
     enabled: !!sitename,
   })
 
