@@ -113,7 +113,7 @@
     "dompurify": "^3.5.1",
     "howler": "^2.2.4",
     "i18next": "^27.2.12",
-    "i18next-browser-languagedetector": "^8.3.1",
+    "i18next-browser-languagedetector": "^8.3.2",
     "ky": "^2.3.0",
     "oidc-client-ts": "^3.5.0",
     "prop-types": "^15.8.1",
